@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кинотеатр</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Crect width='36' height='30' rx='8' fill='%23df343d'/%3E%3Cpath d='M14 8l11 7-11 7z' fill='white'/%3E%3C/svg%3E">
+    <style>:root {
+    --page: #fff;
+    --text: #202127;
+    --muted: #65656e;
+    --line: #dedee2;
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #18191d;
+    --text: #f7f7f8;
+    --muted: #b6b6bf;
+    --line: #494a50;
+}
+body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 16px/1.45 "Segoe UI", Arial, sans-serif;
+}
+main { width: min(1060px, 92%); margin: 0 auto 56px; }
+header, h1, .genres { display: flex; align-items: center; }
+header { justify-content: space-between; padding: 26px 0; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; gap: 10px; font-size: 28px; letter-spacing: -.7px; }
+svg { width: 35px; }
+button {
+    background: var(--page);
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    font: inherit;
+    font-size: 15px;
+    padding: 7px 16px;
+    cursor: pointer;
+}
+button:hover { border-color: var(--text); }
+button[aria-pressed="true"] { color: var(--page); background: var(--text); border-color: var(--text); }
+.genres { flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+img { display: block; width: 100%; height: auto; border-radius: 10px; }
+h2 { margin: 12px 0 2px; font-size: 21px; line-height: 1.25; }
+.meta { color: var(--muted); font-size: 14px; margin: 4px 0 7px; }
+p { margin: 0; font-size: 15px; }
+@media (max-width: 860px) {
+    section { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 570px) {
+    section { grid-template-columns: 1fr; gap: 24px; }
+    header { padding: 18px 0; }
+    h1 { font-size: 21px; gap: 6px; }
+    svg { width: 26px; }
+    button { font-size: 14px; padding: 7px 11px; }
+    .genres { margin: 18px 0; gap: 6px; }
+}
+</style>
+    
+</head>
+<body>
+<main>
+    <form method="post">
+        
+        <header>
+            <h1><svg viewBox="0 0 36 30" aria-hidden="true"><rect width="36" height="30" rx="8" fill="#df343d"/><path d="M14 8l11 7-11 7z" fill="white"/></svg>Кинотеатр</h1>
+            <button name="theme" value="dark">
+                Тёмная тема
+            </button>
+        </header>
+        <div class="genres" role="group" aria-label="Выбор жанра">
+            <button name="genre" value="all" aria-pressed="true">Все фильмы</button>
+            
+            <button name="genre" value="action" aria-pressed="false">Боевик</button>
+            
+            <button name="genre" value="comedy" aria-pressed="false">Комедия</button>
+            
+            <button name="genre" value="drama" aria-pressed="false">Драма</button>
+            
+            <button name="genre" value="scifi" aria-pressed="false">Фантастика</button>
+            
+            <button name="genre" value="horror" aria-pressed="false">Ужасы</button>
+            
+            <button name="genre" value="animation" aria-pressed="false">Мультфильм</button>
+            
+        </div>
+    </form>
+    <section aria-label="Фильмы" aria-live="polite">
+        
+        <article data-genre="scifi">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMDgxNjMxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjk4ZWEzIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJoYWxvIj48c3RvcCBvZmZzZXQ9Ii40NiIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZmMzOGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjk2MzYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPHBhdGggc3Ryb2tlPSIjZTVmYmZmIiBzdHJva2Utd2lkdGg9IjEuNyIgZD0iTTIgNDloMSBNMTAyIDc5aDIgTTI4NCAxMzVoMyBNNTQ4IDIxN2gxIE0yOTYgMTAxaDIgTTEyNiAxMWgzIE0zOCAxNzFoMSBNMzIgMTMzaDIgTTEwOCAxMjFoMyBNMjY2IDEzNWgxIE01MDYgMTc1aDIgTTIzMCAxN2gzIE0zNiAxMDloMSBNNTIyIDNoMiBNNDkyIDE0N2gzIE01NDQgOTNoMSBNODAgNjVoMiBNMjk2IDYzaDMgTTU5NCA4N2gxIE0zNzYgMTM3aDIgTTI0MCAyMTNoMyBNMTg2IDkxaDEgTTIxNCAyMTloMiBNMzI0IDE0OWgzIE01MTYgMTA1aDEgTTE5MiA4N2gyIE01NDggOTVoMyBNMzg4IDEyOWgxIE0zMTAgMTg5aDIgTTMxNCA1MWgzIE00MDAgMTYzaDEgTTU2OCA3N2gyIE0yMjAgMTdoMyBNNTUyIDIwN2gxIE0zNjggMTk5aDIgTTI2NiAyMTdoMyBNMjQ2IDM3aDEgTTMwOCAxMDdoMiBNNDUyIDIwM2gzIE04MCAxMDFoMSBNMzg4IDI1aDIgTTE4MCAxOTloMyBNNTQgMTc1aDEgTTEwIDE3N2gyIE00OCAyMDVoMyBNMTY4IDM1aDEgTTM3MCAxMTVoMiBNNTYgMjIxaDMgTTQyMiAxMjloMSBNMjcyIDYzaDIgTTIwNCAyM2gzIE0yMTggOWgxIE0zMTQgMjFoMiBNNDkyIDU5aDMgTTE1NCAxMjNoMSBNNDk2IDIxM2gyIE0zMjIgMTA1aDMgTTIzMCAyM2gxIE0yMjAgMTkxaDIgTTI5MiAxNjFoMyBNNDQ2IDE1N2gxIE04NCAxNzloMiBNNDAyIDNoMyBNMjA0IDc3aDEgTTg4IDE3N2gyIE01NCA3OWgzIE0xMDIgN2gxIE0yMzIgMTg1aDIgTTQ0NCAxNjVoMyBNMTQwIDE3MWgxIE01MTYgMjAzaDIgTTM3NiAzN2gzIE0zMTggMTIxaDEgTTM0MiA3aDIgTTQ0OCAxNDNoMyBNMzggODFoMSBNMzA4IDQ1aDIgTTYyIDM1aDMiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzY3IDEyMSkgcm90YXRlKC0xMykiPgo8Y2lyY2xlIHI9IjExNyIgZmlsbD0idXJsKCNoYWxvKSIvPjxjaXJjbGUgcj0iNjgiIGZpbGw9IiMwODBmMjQiIHN0cm9rZT0iI2ZkZDNhMSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxlbGxpcHNlIHJ4PSIyMjgiIHJ5PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVhMTY1IiBzdHJva2Utd2lkdGg9IjUiLz4KPGVsbGlwc2Ugcng9IjE4OSIgcnk9IjEwIiBmaWxsPSIjZmZlMGFiIi8+PGVsbGlwc2Ugcng9IjIxMiIgcnk9IjMiIGZpbGw9IiNmZmZkZjMiLz4KPHBhdGggZmlsbD0iIzA4MGYyNCIgZD0iTS02NSA0UTAgNDEgNjUgNFEwIDItNjUgNCIvPgo8L2c+CjxwYXRoIGZpbGw9IiNiNWQzZGIiIGQ9Ik0wIDE3OWw3OCAyNyA5NC0yMyA4OSAzMiA3OC0xNCA3NiA4IDEwMy0yMiA4MiAyMHY5M0gwIi8+CjxwYXRoIGZpbGw9IiM2MDdmOTkiIGQ9Ik0wIDIwM2w3OCAzIDk0LTIzLTYxIDQ3IDEwOC0yMSAxMDAgMjIgMTk5LTQ0LTQ0IDM3IDEyNi0xN3Y5M0gwIi8+CjxwYXRoIGZpbGw9IiNlZWZhZmYiIGQ9Ik0wIDI0NWwxOTAtMjIgMTEzIDIxIDExMi05IDk0LTE4IDkxIDE1djY4SDAiLz4KPHBhdGggZmlsbD0iI2EyYzJkNSIgZD0iTTAgMjg1bDI2Ny0zMy05OCAzMSA0MzEtMzl2NTZIMHoiLz4KPGcgZmlsbD0iIzIwMzM0YSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI2IDIwNykiPjxjaXJjbGUgY3k9IjMiIHI9IjciLz48cmVjdCB4PSItMTAiIHk9IjEwIiB3aWR0aD0iMTkiIGhlaWdodD0iMjQiIHJ4PSI0Ii8+PHBhdGggc3Ryb2tlPSIjMjAzMzRhIiBzdHJva2Utd2lkdGg9IjYiIGQ9Ik0tNCAzMGwtMyAxN20xMS0xNyAzIDE3bS0xNC0zNS02IDE1bTIwLTE1IDQgMTUiLz48L2c+Cjwvc3ZnPg0K" alt="" width="600" height="300">
+            <h2>Интерстеллар</h2>
+            <p class="meta">Фантастика · 2014 · 169 мин.</p>
+            <p>Группа исследователей отправляется сквозь червоточину в поисках нового дома для человечества.</p>
+        </article>
+        
+        <article data-genre="action">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTYyNTQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzljMGNkIi8+PC9saW5lYXJHcmFkaWVudD4KPHBhdHRlcm4gaWQ9IndpbnMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIyOSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZmlsbD0iI2ZmZDM4ZCIgb3BhY2l0eT0iLjgiIGQ9Ik0xIDNoNHY1SDF6TTkgMTVoNHY1SDl6Ii8+PHBhdGggZmlsbD0iIzgzYmFjZSIgZD0iTTkgM2g0djVIOXoiLz48L3BhdHRlcm4+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPGNpcmNsZSBjeD0iMzkwIiBjeT0iMTA0IiByPSI2NyIgZmlsbD0iI2RiZjJlYyIvPgo8cGF0aCBkPSJNNjggMTk5TDM3MSA2MCA0NjEgMTIxIDc3IDIxOSIgZmlsbD0iI2RhZmZmZiIgb3BhY2l0eT0iLjE0Ii8+CjxyZWN0IHg9IjAiIHk9IjEzMyIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjI5IiB5PSIxMzgiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz48cmVjdCB4PSI1OCIgeT0iMjE3IiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iODciIHk9IjE3NyIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjExNiIgeT0iMjE3IiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iMTQ1IiB5PSIyMzAiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz48cmVjdCB4PSIxNzQiIHk9IjE0MSIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjIwMyIgeT0iMTc0IiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iMjMyIiB5PSIxNTUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz48cmVjdCB4PSIyNjEiIHk9IjEyNiIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjI5MCIgeT0iMjE5IiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iMzIwIiB5PSIxOTciIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz48cmVjdCB4PSIzNDkiIHk9IjE5NiIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjM3OCIgeT0iMjM2IiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iNDA3IiB5PSIxNDUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz48cmVjdCB4PSI0MzYiIHk9IjE1MiIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjQ2NSIgeT0iMTczIiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iNDk0IiB5PSIxMjYiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz48cmVjdCB4PSI1MjMiIHk9IjIxMCIgd2lkdGg9IjI5IiBoZWlnaHQ9IjIwNSIgZmlsbD0iIzQwNjU4MyIvPjxyZWN0IHg9IjU1MiIgeT0iMjIwIiB3aWR0aD0iMjkiIGhlaWdodD0iMjA1IiBmaWxsPSIjNDA2NTgzIi8+PHJlY3QgeD0iNTgxIiB5PSIxODEiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyMDUiIGZpbGw9IiM0MDY1ODMiLz4KPHBhdGggZD0iTTAgMjAwaDM1VjEyMWg0MHY4MGgxNHYtNTBoNDB2ODBoMzN2LTc4aDE2di0yNWgxMHYtMjRoNlY3MWg0djMzaDd2MjRoOHYyNWgxNXY0MGg1OHYtMjdoNTF2NTloNDJ2LTM4aDI2di02MWgyNHYxMDhoMzJWOThoMTJWNzhoNlY0N2g0djMxaDh2MjBoMTF2MTExaDQwdi01Nmg1OHYxNDdIMHoiIGZpbGw9IiMxODM0NGQiLz4KPHBhdGggZD0iTTAgMjAwaDM1VjEyMWg0MHY4MGgxNHYtNTBoNDB2ODBoMzN2LTc4aDY2djQwaDU4di0yN2g1MXY1OWg0MnYtMzhoMjZ2LTYxaDI0djEwOGgzMlY5OGg0MXYxMTFoNDB2LTU2aDU4djE0N0gweiIgZmlsbD0idXJsKCN3aW5zKSIvPgo8cGF0aCBmaWxsPSIjMGIxYzJkIiBkPSJNMCAyNTVoMTA1di00M2g3N3Y0N2g3MXYtMzRoMzV2LTEyaDQzdjEyaDM1djUxaDg1di01OGg3OXYyNmg3MHY1NkgweiIvPgo8cGF0aCBmaWxsPSIjMTIyMzM4IiBkPSJNMzIzIDgycTI1IDEyIDQ5IDEtMyAxNiAxMSAxNWw0LTEyIDUgNyA2LTcgMyAxMnExNCAxIDExLTE1IDI0IDExIDQ5LTEtMTUgOC0yMCAyNy0xNi01LTI2IDgtMTUtMS0yMyAxNi05LTE3LTIzLTE2LTctMTEtMjUtOC00LTIxLTIxLTI3eiIvPgo8L3N2Zz4NCg==" alt="" width="600" height="300">
+            <h2>Тёмный рыцарь</h2>
+            <p class="meta">Боевик · 2008 · 152 мин.</p>
+            <p>Бэтмен сталкивается с самым опасным преступником Готэма — Джокером, который сеет хаос.</p>
+        </article>
+        
+        <article data-genre="comedy">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZTk5MTZhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZlNmJhIi8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPGNpcmNsZSBjeD0iMTYyIiBjeT0iMTAzIiByPSI2OSIgZmlsbD0iI2ZmZWJiYSIvPgo8cGF0aCBmaWxsPSIjYzU2YzU5IiBkPSJNMCAxODBRMTQwIDE0MCAyOTAgMTgwVDYwMCAxNjJWMzAwSDAiLz4KPHBhdGggZD0iTTM0NiAyMDdxNDQtMzcgNjAtMTczaDVxMTIgMTMzIDYzIDE3M2gtMjhxLTM0LTYyLTc1IDB6TTM4MyAxMjVoNTNtLTY4IDQ0aDg0bS00Ni0xMzVWMTUiIHN0cm9rZT0iIzZiNDI1MCIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSIjNmI0MjUwIi8+CjxwYXRoIGQ9Ik0wIDE1OGw1NS0xNiA1MSAyNHYyNGw0My0xMyA2NSAyMnYtMzJsNDAtOSA0NCAxNHYyM2g0MnYyMmgxMzB2LTI0aDM3di0zMGwzNy0xMyA1NiAxM3YxMzdIMFoiIGZpbGw9IiM5ZjUxNGIiLz4KPHBhdGggZmlsbD0iIzY5M2E0NCIgZD0iTTAgMjE4aDYwMHY4MkgweiIvPgo8cGF0aCBzdHJva2U9IiNmY2UyYjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iODMgNTIiIGQ9Ik0wIDI3MUg2MDAiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM5IDEzNykiPgo8ZWxsaXBzZSBjeD0iMTQ1IiBjeT0iMTEwIiByeD0iMTUwIiByeT0iOSIgZmlsbD0iIzQ1MjkzZCIvPgo8cGF0aCBmaWxsPSIjMTkzODRhIiBkPSJNMCA4MGwxMS0yMiA1My0xMSAzOC0zNWg5MWw0NSAzNCA0NyA4IDEwIDM0LTE1IDEwSDB6Ii8+CjxwYXRoIGZpbGw9IiNmZWQxOWMiIGQ9Ik04MyA0N2wyNS0yOGgyOXYyOHptNjQgMFYxOWg0MmwzNCAyOHoiLz4KPHBhdGggZD0iTTQgODJoMjg3IiBzdHJva2U9IiM0NjkwOGUiIHN0cm9rZS13aWR0aD0iNCIvPgo8Y2lyY2xlIGN4PSI1OSIgY3k9IjkxIiByPSIyNSIgZmlsbD0iIzIyMjUzOCIvPjxjaXJjbGUgY3g9IjIzNyIgY3k9IjkxIiByPSIyNSIgZmlsbD0iIzIyMjUzOCIvPgo8Y2lyY2xlIGN4PSI1OSIgY3k9IjkxIiByPSIxMiIgZmlsbD0iI2M2YzVhZiIvPjxjaXJjbGUgY3g9IjIzNyIgY3k9IjkxIiByPSIxMiIgZmlsbD0iI2M2YzVhZiIvPgo8cGF0aCBzdHJva2U9IiNmZmY0Y2MiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTI2OSA2N2gxOE0xNTQgNTdoMTgiLz48cGF0aCBzdHJva2U9IiNlZjY1NTMiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik02IDY3aDE0Ii8+CjwvZz4KPC9zdmc+DQo=" alt="" width="600" height="300">
+            <h2>1+1</h2>
+            <p class="meta">Комедия · 2011 · 112 мин.</p>
+            <p>История дружбы между парализованным аристократом и молодым парнем из неблагополучного района.</p>
+        </article>
+        
+        <article data-genre="drama">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTYzZjNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTQ4MzY2Ii8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPHBhdGggZmlsbD0iIzE4MzcyZSIgZD0iTTAgMGwyMzkgNzR2MTI0TDAgMzAwem02MDAgMEwzNjEgNzR2MTI0bDIzOSAxMDJ6Ii8+CjxwYXRoIGZpbGw9IiNmM2Q0OGIiIGQ9Ik0yNjUgOTZoNzB2MTAzaC03MHoiLz48cGF0aCBmaWxsPSIjZmZlYWI5IiBkPSJNMjY1IDE5OWg3MGwxODAgMTAxSDg1eiIgb3BhY2l0eT0iLjYzIi8+CjxwYXRoIHN0cm9rZT0iIzQwNTc0NCIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMjc4IDk1djEwNG0xNS0xMDR2MTA0bTE1LTEwNHYxMDRtMTUtMTA0djEwNE0yNjUgMTU2aDcwIi8+CjxwYXRoIHN0cm9rZT0iIzA4MWUxYSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMiIgZD0iTTAgMzJsMjM5IDU3djEwN0wwIDI2N002MDAgMzJMMzYxIDg5djEwN2wyMzkgNzEiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCkiPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSIxNCIgZD0iTTMzIDQyVjI1NiIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSIxMSIgZD0iTTg0IDUzVjI0MiIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSI5IiBkPSJNMTI1IDYzVjIzMCIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSI4IiBkPSJNMTU1IDcwVjIyMSIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMTgyIDc2VjIxMyIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSI1IiBkPSJNMjAzIDgxVjIwNyIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMjIwIDg1VjIwMiIvPjxwYXRoIHN0cm9rZT0iIzA5MWYxYiIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMjM0IDg4VjE5OCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDApIHNjYWxlKC0xIDEpIj48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iMTQiIGQ9Ik0zMyA0MlYyNTYiLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iMTEiIGQ9Ik04NCA1M1YyNDIiLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iOSIgZD0iTTEyNSA2M1YyMzAiLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iOCIgZD0iTTE1NSA3MFYyMjEiLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iNiIgZD0iTTE4MiA3NlYyMTMiLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTIwMyA4MVYyMDciLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIyMCA4NVYyMDIiLz48cGF0aCBzdHJva2U9IiMwOTFmMWIiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIzNCA4OFYxOTgiLz48L2c+CjxwYXRoIHN0cm9rZT0iI2ZmZjNiYiIgc3Ryb2tlLXdpZHRoPSI2IiBkPSJNMjQ1IDI1aDExMG0tODYgMzFoNjJtLTUyIDIxaDQyIi8+CjxwYXRoIGZpbGw9IiMxMTMzMmMiIGQ9Ik0yODMgMTk5bDExLTMzaDE0bDEwIDMzeiIvPjxjaXJjbGUgY3g9IjMwMSIgY3k9IjE2MSIgcj0iNyIgZmlsbD0iIzExMzMyYyIvPgo8cGF0aCBkPSJNMjkwIDE5N2wtMjkgODUgNjAtMi05LTgzIiBmaWxsPSIjMjU0NjM1IiBvcGFjaXR5PSIuNSIvPgo8L3N2Zz4NCg==" alt="" width="600" height="300">
+            <h2>Зелёная миля</h2>
+            <p class="meta">Драма · 1999 · 189 мин.</p>
+            <p>Тюремный надзиратель сталкивается с заключенным, обладающим сверхъестественным даром исцеления.</p>
+        </article>
+        
+        <article data-genre="horror">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMzQwZjFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWIyNzFkIi8+PC9saW5lYXJHcmFkaWVudD4KPHBhdHRlcm4gaWQ9InJ1ZyIgd2lkdGg9IjYwIiBoZWlnaHQ9IjM1IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMTUgMWgzMGwxNCAxNi0xNCAxN0gxNUwxIDE3WiIgZmlsbD0iI2M1MzYxYyIgc3Ryb2tlPSIjZmQ5YzQzIiBzdHJva2Utd2lkdGg9IjUiLz48L3BhdHRlcm4+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPHBhdGggZmlsbD0iI2ZmZDk5NyIgZD0iTTAgMGg2MDBMMzYzIDkwSDIzN3oiLz4KPHBhdGggZmlsbD0iIzY5MjAxYSIgZD0iTTAgMzAwbDIzNS05NWgxMzBsMjM1IDk1Ii8+CjxwYXRoIGZpbGw9InVybCgjcnVnKSIgZD0iTTAgMzAwbDIzNS05NWgxMzBsMjM1IDk1Ii8+CjxwYXRoIGQ9Ik0yMzUgODloMTMwdjExNkgyMzV6IiBmaWxsPSIjYjg0NTJkIi8+CjxwYXRoIGZpbGw9IiM0MzE0MjEiIGQ9Ik0yNTMgMTAxaDk0djEwNGgtOTR6Ii8+CjxwYXRoIGZpbGw9IiNjNzM5MjMiIGQ9Ik0yNjQgMTEwaDcydjk1aC03MnoiLz4KPHBhdGggc3Ryb2tlPSIjNjcxNTIxIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0zMDAgMTEwdjk1Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDApIj48cGF0aCBmaWxsPSIjNjcxNjIxIiBkPSJNMCAwbDIzNSA4OXYxMTZMMCAzMDB6Ii8+PHBhdGggZmlsbD0iIzJjMTQyMCIgZD0iTTM2IDQwbDY4IDIydjE5NmwtNjggMjd6bTExOCA0MCAzMyA4djEzNmwtMzMgMTR6bTU0IDEzIDE0IDR2MTEzbC0xNCA3eiIvPjxwYXRoIGQ9Ik0wIDE3MWwyMzQtN00wIDI5MmwyMzUtODkiIHN0cm9rZT0iI2QxODI1NCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZmlsbD0iI2ZmZjNhZSIgZD0iTTExNiA5NGgyNmwtNSA0MWgtMTd6bTc5IDE2aDlsLTIgMjFoLTV6Ii8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwMCkgc2NhbGUoLTEgMSkiPjxwYXRoIGZpbGw9IiM2NzE2MjEiIGQ9Ik0wIDBsMjM1IDg5djExNkwwIDMwMHoiLz48cGF0aCBmaWxsPSIjMmMxNDIwIiBkPSJNMzYgNDBsNjggMjJ2MTk2bC02OCAyN3ptMTE4IDQwIDMzIDh2MTM2bC0zMyAxNHptNTQgMTMgMTQgNHYxMTNsLTE0IDd6Ii8+PHBhdGggZD0iTTAgMTcxbDIzNC03TTAgMjkybDIzNS04OSIgc3Ryb2tlPSIjZDE4MjU0IiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBmaWxsPSIjZmZmM2FlIiBkPSJNMTE2IDk0aDI2bC01IDQxaC0xN3ptNzkgMTZoOWwtMiAyMWgtNXoiLz48L2c+CjxwYXRoIHN0cm9rZT0iIzUyMTYyMyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMzAwIDB2MzRtMCAxNXYxMW0wIDd2NyIvPjxwYXRoIGZpbGw9IiNmZmY5Y2QiIGQ9Ik0yNjkgMzRoNjJsLTggMTVoLTQ2em0xNCAyNWgzNGwtNCA5aC0yNnptNyAxNWgyMGwtMyA2aC0xNHoiLz4KPC9zdmc+DQo=" alt="" width="600" height="300">
+            <h2>Сияние</h2>
+            <p class="meta">Ужасы · 1980 · 146 мин.</p>
+            <p>Писатель устраивается смотрителем в пустующий отель и приезжает туда на зиму с женой и сыном.</p>
+        </article>
+        
+        <article data-genre="animation">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjODNjYWJhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMGIwIi8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPGNpcmNsZSBjeD0iNDI2IiBjeT0iMTAxIiByPSI2NSIgZmlsbD0iI2ZmZWZhZSIvPgo8cGF0aCBmaWxsPSIjNzBhYzczIiBkPSJNMCAxODNRMTQ0IDExNyAzMTUgMTcxVDYwMCAxNDB2MTYwSDAiLz4KPHBhdGggZmlsbD0iIzUyODI0YyIgZD0iTTAgMjQzUTE0MCAyMTYgMjg0IDIwNVQ2MDAgMTkxdjEwOUgwIi8+CjxwYXRoIGQ9Ik0wIDI2M3ExNTItNDUgMzE0LTE4dDI4Ni0xdjU2SDAiIGZpbGw9IiM5Y2I0NDgiLz4KPHBhdGggZD0iTTI4NSAzMDBxLTE0MC00MCAyOS03OC02MyA0MiA3MyA3OCIgZmlsbD0iI2ZmZGE4NyIvPgo8cGF0aCBmaWxsPSIjNzc1MDMzIiBkPSJNMTc1IDIzOHE5NS01NCA3Ni0xMjhsLTQ1LTU3IDQzIDIzLTI2LTgzaDkybC0xIDc1IDgyLTQ3LTYyIDg2IDkgMTAgNTYtMjMtNDAgNjFxMCA1NCA5NCA4NloiLz4KPHBhdGggZmlsbD0iIzQxMmUyYSIgZD0iTTIwOCAyMjdxODgtMTY4IDIwMSAwWiIvPjxwYXRoIGZpbGw9IiNiMjc3M2MiIGQ9Ik0yNDIgMjMydi0zN2E3NCA2NyAwIDAxMTQ4IDB2Mzd6Ii8+CjxjaXJjbGUgY3g9IjMxMSIgY3k9IjE4OSIgcj0iNDYiIGZpbGw9IiM0MzM0MjMiLz48Y2lyY2xlIGN4PSIzMTEiIGN5PSIxODkiIHI9IjM4IiBmaWxsPSIjNzg5MTM5Ii8+PHBhdGggc3Ryb2tlPSIjNDI1MzJiIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0zMDAgMTUzdjcybTE1LTcydjczbTE1LTY5djY0Ii8+PGNpcmNsZSBjeD0iMjg5IiBjeT0iMTg4IiByPSI1IiBmaWxsPSIjZmZkZjkyIi8+CjxnIGZpbGw9IiMyNTU1MzkiPjxjaXJjbGUgY3g9IjAiIGN5PSIxOCIgcj0iMTUwIi8+PGNpcmNsZSBjeD0iMTgyIiBjeT0iLTE4IiByPSIxMTYiLz48Y2lyY2xlIGN4PSIzMzQiIGN5PSItNjQiIHI9IjEyMiIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9Ii0zMCIgcj0iMTA1Ii8+PGNpcmNsZSBjeD0iNTg1IiBjeT0iMjAiIHI9IjExNSIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iMjY2IiByPSI3MiIvPjxjaXJjbGUgY3g9IjU3NCIgY3k9IjI3MCIgcj0iODIiLz48L2c+CjxwYXRoIGZpbGw9IiMzYzc4M2IiIGQ9Ik0wIDYzUTE0NCAxMzIgMTUxIDI0cTgxIDY1IDE0Ny0yNEgwem02MDAgMFE0ODMgMTI2IDQ3MCAwaDEzMHoiLz4KPHBhdGggZD0iTTAgMjgwcTc4LTU3IDE0NCAxNW00NTYtNDBxLTkxLTIyLTEzOSA0NiIgZmlsbD0iIzNjNzczOCIvPgo8L3N2Zz4NCg==" alt="" width="600" height="300">
+            <h2>Шрек</h2>
+            <p class="meta">Мультфильм · 2001 · 90 мин.</p>
+            <p>Огр отправляется в опасное путешествие, чтобы спасти принцессу и вернуть спокойствие в своё болото.</p>
+        </article>
+        
+        <article data-genre="scifi">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNTc3ODgzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDJlY2ViIi8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPGcgZmlsbD0iIzQ0NjU3MyI+PHJlY3QgeD0iMCIgeT0iMTgwIiB3aWR0aD0iMzgiIGhlaWdodD0iMTgwIi8+PHJlY3QgeD0iNDEiIHk9IjIxOCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjE4MCIvPjxyZWN0IHg9IjgyIiB5PSIyMjEiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxODAiLz48cmVjdCB4PSIxMjMiIHk9IjE4NiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjE4MCIvPjxyZWN0IHg9IjE2NCIgeT0iMTQ2IiB3aWR0aD0iMzgiIGhlaWdodD0iMTgwIi8+PHJlY3QgeD0iMjA1IiB5PSIxMzciIHdpZHRoPSIzOCIgaGVpZ2h0PSIxODAiLz48cmVjdCB4PSIyNDYiIHk9IjE2NyIgd2lkdGg9IjM4IiBoZWlnaHQ9IjE4MCIvPjxyZWN0IHg9IjI4NyIgeT0iMjEwIiB3aWR0aD0iMzgiIGhlaWdodD0iMTgwIi8+PHJlY3QgeD0iMzI4IiB5PSIyMjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxODAiLz48cmVjdCB4PSIzNjkiIHk9IjE5OSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjE4MCIvPjxyZWN0IHg9IjQxMCIgeT0iMTU2IiB3aWR0aD0iMzgiIGhlaWdodD0iMTgwIi8+PHJlY3QgeD0iNDUxIiB5PSIxMzUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxODAiLz48cmVjdCB4PSI0OTIiIHk9IjE1NiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjE4MCIvPjxyZWN0IHg9IjUzMyIgeT0iMTk5IiB3aWR0aD0iMzgiIGhlaWdodD0iMTgwIi8+PHJlY3QgeD0iNTc0IiB5PSIyMjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxODAiLz48L2c+CjxwYXRoIGZpbGw9IiMxMzJmNDAiIGQ9Ik0wIDIyNGg2MDB2NzZIMHoiLz4KPGVsbGlwc2UgY3g9IjI4OCIgY3k9IjI0OCIgcng9IjExMyIgcnk9IjExIiBmaWxsPSIjMDQxODIyIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDEzIDMxMiAxNTMpIj48cGF0aCBmaWxsPSIjMzIyZjMwIiBkPSJNMjk0IDU4aDEzdjc4bDc0IDMwLTc0IDYzLTYgMjMtOC0yMy03NC02MyA3NS0zMHoiLz48cGF0aCBmaWxsPSIjZDJhNjc5IiBkPSJNMjk0IDYzaDV2NzVsLTU1IDI3aC0yNWw3NS0yOXoiLz48cGF0aCBmaWxsPSIjOTE1OTM4IiBkPSJNMjQ1IDE2NmgxMjZsLTcyIDcweiIvPjxwYXRoIGZpbGw9IiNmM2M0OTUiIGQ9Ik0yMjAgMTY2aDE2MnY1SDIyMHoiLz48L2c+Cjwvc3ZnPg0K" alt="" width="600" height="300">
+            <h2>Начало</h2>
+            <p class="meta">Фантастика · 2010 · 148 мин.</p>
+            <p>Профессиональный вор, крадущий секреты из снов, получает задание внедрить идею в чужое сознание.</p>
+        </article>
+        
+        <article data-genre="comedy">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYTRjOWU2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmMWQyIi8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPHBhdGggZmlsbD0iI2ZjZWZlOSIgZD0iTTAgMTA0bDEwMiA0OSA4MS04MCAxMzYgMTAxTDQ2NCA3OGwxMzYgNTJ2MTcwSDAiLz48cGF0aCBmaWxsPSIjOTk4Y2FlIiBkPSJNMCA5N2w5MyA4NCA5MC0xMDgtMjcgOTMgOTggMTA1IDE5MC04NyAyMC0xMDYgMTM2IDEyM3Y5OUgwIi8+CjxwYXRoIGZpbGw9IiNkNzZhODgiIGQ9Ik03OCAxNDFoNDQ0djE1NEg3OHoiLz48cGF0aCBmaWxsPSIjODYzZTY3IiBkPSJNNjEgMTQ1bDM0LTM4aDQxMGwzNCAzOHoiLz4KPHBhdGggZmlsbD0iI2ZmYjViOCIgZD0iTTIwNyA4OWgxODZ2MjA2SDIwN3oiLz48cGF0aCBmaWxsPSIjOTEzYTY3IiBkPSJNMTk5IDk2bDI4LTM4aDE0NmwyOCAzOHoiLz4KPHBhdGggc3Ryb2tlPSIjZmZmMGRlIiBzdHJva2Utd2lkdGg9IjgiIGQ9Ik03NSAxNTFoMTMybTE4NiAwaDEzMk03NiAyMjloNDQ4TTIwNyAxMDJoMTg2Ii8+CjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNOTQgMTYxaDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTEzOCAxNjFoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTgyIDE2MWgxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yMjYgMTE3aDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTI3MCAxMTdoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMzE0IDExN2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0zNTggMTE3aDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTQwMiAxNjFoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNDQ2IDE2MWgxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik00OTAgMTYxaDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTk0IDE5N2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xMzggMTk3aDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTE4MiAxOTdoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMjI2IDE1M2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yNzAgMTUzaDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTMxNCAxNTNoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMzU4IDE1M2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik00MDIgMTk3aDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTQ0NiAxOTdoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNDkwIDE5N2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik05NCAyMzNoMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMTM4IDIzM2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0xODIgMjMzaDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTIyNiAxODloMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNMjcwIDE4OWgxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0zMTQgMTg5aDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTM1OCAxODloMTZ2MjRoLTE2WiIvPjxwYXRoIGZpbGw9IiM3MTM2NTQiIHN0cm9rZT0iI2ZmZTBjYyIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNDAyIDIzM2gxNnYyNGgtMTZaIi8+PHBhdGggZmlsbD0iIzcxMzY1NCIgc3Ryb2tlPSIjZmZlMGNjIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik00NDYgMjMzaDE2djI0aC0xNloiLz48cGF0aCBmaWxsPSIjNzEzNjU0IiBzdHJva2U9IiNmZmUwY2MiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTQ5MCAyMzNoMTZ2MjRoLTE2WiIvPgo8cGF0aCBmaWxsPSIjNzUzNjU3IiBkPSJNMjU3IDI5MHYtMjhhNDMgNDAgMCAwMTg2IDB2Mjh6Ii8+PHBhdGggc3Ryb2tlPSIjODczYzU3IiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik0zMDAgNTRWMTMiLz48cGF0aCBmaWxsPSIjYzMzZDY1IiBkPSJNMzAxIDEzbDQ1IDExLTQ1IDEyeiIvPgo8cGF0aCBmaWxsPSIjZmZlY2VmIiBkPSJNMCAyODVoNjAwdjE1SDB6Ii8+Cjwvc3ZnPg0K" alt="" width="600" height="300">
+            <h2>Отель «Гранд Будапешт»</h2>
+            <p class="meta">Комедия · 2014 · 99 мин.</p>
+            <p>Легендарный консьерж и его верный коридорный оказываются втянутыми в похищение бесценного полотна.</p>
+        </article>
+        
+        <article data-genre="action">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMWQ1MTQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGYyOTI5Ii8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTQ2IiByPSIxMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IxOWI2OSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZmlsbD0iIzEwMTgxOSIgZD0iTTY0IDMwMGwzMC0xMzUgMTIzLTQyaDE2NmwxMjMgNDIgMzAgMTM1eiIvPjxwYXRoIGZpbGw9IiNmY2YxZDkiIGQ9Ik0yMjAgMTIzaDE2MGwtODAgMTk5eiIvPjxwYXRoIGZpbGw9IiM4NzM2MzMiIGQ9Ik0yMjcgMTUxbDczIDI5IDczLTI5djcybC03My0yOC03MyAyOHoiLz48cmVjdCB4PSIyODQiIHk9IjE2OCIgcng9IjciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzOCIgZmlsbD0iI2JhNjk1MiIvPjxwYXRoIGZpbGw9IiMyMTM3MzQiIGQ9Ik0xNzYgMTM2bDQ0LTEzIDgwIDE5Mi0xMjEtMTAxIDE4LTIxLTM4LTJ6bTI0OCAwLTQ0LTEzLTgwIDE5MiAxMjEtMTAxLTE4LTIxIDM4LTJ6Ii8+PHBhdGggZmlsbD0iIzE3MWMxZSIgZD0iTTIyNCA0OHEwLTI0IDI3LTI0aDk4cTI3IDAgMjcgMjR2NDVIMjI0eiIvPjxwYXRoIGZpbGw9IiNiYmEyNmMiIGQ9Ik0yMjQgNzRoMTUydjE0SDIyNHoiLz48ZWxsaXBzZSBjeD0iMzAwIiBjeT0iOTQiIHJ4PSIxMjMiIHJ5PSIxMiIgZmlsbD0iIzEzMTYxOSIvPgo8L3N2Zz4NCg==" alt="" width="600" height="300">
+            <h2>Джентльмены</h2>
+            <p class="meta">Боевик · 2019 · 113 мин.</p>
+            <p>Американский экспат пытается продать свой бизнес в Лондоне, что порождает цепочку шантажа и интриг.</p>
+        </article>
+        
+        <article data-genre="drama">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYmYzNDIxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZiZDUzIi8+PC9saW5lYXJHcmFkaWVudD4KCjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDYwMHYzMDBIMHoiLz4KPGNpcmNsZSBjeD0iMzA4IiBjeT0iMTI3IiByPSI5MyIgZmlsbD0iI2ZmZTdhMCIvPjxwYXRoIGZpbGw9IiNiNDQ2MjUiIGQ9Ik0wIDE2NWwxMDEtMjggMTUtNzVoMjhsMjIgOTQgODIgNDMgMTEyIDQgODctNDggMTItNTRoMzVsMTIgNTIgOTQgMjF2MTI2SDB6Ii8+PHBhdGggZmlsbD0iIzdlMzAxZSIgZD0iTTAgMTkzbDUzLTc2aDIzbDMxIDY1IDEyNyA0OWgxMjFsMjQ1LTYxdjEzMEgweiIvPjxwYXRoIGZpbGw9IiMzMDFmMjEiIGQ9Ik0wIDI0NmwxODMtMjMgMTYwIDEyIDEyOC0xNyAxMjkgMTZ2NjZIMHoiLz48cGF0aCBmaWxsPSIjMjkxYjFjIiBkPSJNMjgzIDExMWw3LTIxIDE0IDMgMTktNCA1IDIycTU3LTQgMTEgN2wtMjEgNC0yIDE3IDMwIDE1IDE1IDY1LTEwIDItMTctNDEgNyA0Mi0xMSA1IDcgMzhoLTE2bC0xNi00OC0xMyA0OGgtMTdsNi00MC0xOC0yIDYtMzktMTEgMzMtMTEtMyAxNS02MiAzMC0xNC0yLTE3cS04OC0xMC03LTEweiIvPjxwYXRoIGZpbGw9IiNiNTMwMjEiIGQ9Ik0yODggMTMzbDM1IDEtMTMgMTl6Ii8+Cjwvc3ZnPg0K" alt="" width="600" height="300">
+            <h2>Джанго освобождённый</h2>
+            <p class="meta">Драма · 2012 · 165 мин.</p>
+            <p>Бывший раб объединяется с охотником за головами, чтобы спасти свою жену из рук жестокого плантатора.</p>
+        </article>
+        
+    </section>
+</main>
+<script>/* Для статической копии на GitHub Pages. В проекте форму обрабатывает Django. */
+const themeButton = document.querySelector('[name="theme"]');
+const genres = document.querySelectorAll('[name="genre"]');
+const movies = document.querySelectorAll("article");
+
+function readPreference(key, fallback) {
+    try {
+        if (location.protocol === "file:") return localStorage.getItem(key) || fallback;
+        const entry = document.cookie.split("; ").find(item => item.startsWith(key + "="));
+        return entry ? entry.substring(key.length + 1) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function savePreference(key, value) {
+    try {
+        if (location.protocol === "file:") localStorage.setItem(key, value);
+        else document.cookie = key + "=" + value + "; Max-Age=31536000; SameSite=Lax";
+    } catch {
+        // При отключённых cookies фильтр действует до перезагрузки страницы.
+    }
+}
+
+function showTheme(value) {
+    const dark = value === "dark";
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    themeButton.value = dark ? "light" : "dark";
+    themeButton.textContent = dark ? "Светлая тема" : "Тёмная тема";
+}
+
+function showGenre(value) {
+    if (![...genres].some(button => button.value === value)) value = "all";
+    for (const button of genres) button.setAttribute("aria-pressed", button.value === value);
+    for (const movie of movies) movie.hidden = value !== "all" && movie.dataset.genre !== value;
+}
+
+document.querySelector("form").addEventListener("submit", event => {
+    event.preventDefault();
+    const button = event.submitter;
+    if (!button) return;
+    savePreference("cinema_" + button.name, button.value);
+    if (button === themeButton) showTheme(button.value);
+    else showGenre(button.value);
+});
+
+showGenre(readPreference("cinema_genre", "all"));
+showTheme(readPreference("cinema_theme", "light"));
+</script>
+</body>
+</html>
