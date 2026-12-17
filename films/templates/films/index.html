@@ -1,0 +1,95 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CINEMA — Онлайн-кинотеатр</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme-' %}{{ current_theme }}.css" id="theme-style">
+</head>
+<body class="theme-{{ current_theme }}" id="body">
+
+    <header class="header">
+        <div class="container header__inner">
+            <a href="{% url 'films:index' %}" class="logo">CINEMA</a>
+            <nav class="nav">
+                <a href="#catalog" class="nav__link">Каталог</a>
+                <a href="#settings" class="nav__link">Настройки</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container">
+
+        <section class="hero">
+            <h1 class="hero__title">Смотрите кино в удовольствие</h1>
+            <p class="hero__subtitle">Выберите жанр и наслаждайтесь лучшими фильмами</p>
+        </section>
+
+        <section class="genres" id="catalog">
+            <div class="genres__list">
+                <a href="?genre=all#catalog" class="genre-pill {% if current_genre == 'all' %}genre-pill--active{% endif %}">Все фильмы</a>
+                {% for g in genres %}
+                <a href="?genre={{ g.slug }}#catalog" class="genre-pill {% if current_genre == g.slug %}genre-pill--active{% endif %}">
+                    {{ g.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="catalog">
+            <div class="movie-grid">
+                {% for m in movies %}
+                <article class="movie-card">
+                    <div class="movie-card__info">
+                        <h3 class="movie-card__title">{{ m.title }}</h3>
+                        <p class="movie-card__rating">Рейтинг: {{ m.rating }}</p>
+                        <p class="movie-card__meta">{{ m.year }} • {{ m.duration }} мин.</p>
+                        <p class="movie-card__desc">{{ m.description }}</p>
+                    </div>
+                </article>
+                {% empty %}
+                <p class="text-center" style="grid-column: 1 / -1; padding: 20px;">В этом жанре пока нет фильмов.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="settings-card" id="settings">
+            <h2 class="settings-card__title">Настройки интерфейса</h2>
+            <p class="settings-card__subtitle">Тема сохраняется автоматически при выборе</p>
+
+            <form method="post" class="settings-form" id="theme-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label class="form-label">Тема оформления</label>
+                    <div class="radio-group">
+                        {% for t in themes %}
+                        <label class="radio-label">
+                            <input type="radio" name="theme" value="{{ t.code }}" onchange="saveTheme('{{ t.code }}')">
+                            <span>{{ t.name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CINEMA. Учебный проект на Django.</p>
+        </div>
+    </footer>
+
+    <script>
+        function saveTheme(themeName) {
+            document.getElementById('body').className = 'theme-' + themeName;
+            document.getElementById('theme-style').href = "{% static 'css/theme-' %}" + themeName + ".css";
+            document.getElementById('theme-form').submit();
+        }
+    </script>
+
+</body>
+</html>

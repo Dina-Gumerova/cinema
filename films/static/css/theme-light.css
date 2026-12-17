@@ -1,0 +1,42 @@
+body.theme-light {
+    background: #f4f4f8;
+    color: #111;
+}
+
+    body.theme-light header {
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    body.theme-light .movie-card,
+    body.theme-light .settings-card,
+    body.theme-light .history {
+        background: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    body.theme-light .genre-pill,
+    body.theme-light .history__tag,
+    body.theme-light .tag,
+    body.theme-light .radio-label,
+    body.theme-light .btn--secondary {
+        background: #eef1f5;
+        color: #333;
+    }
+
+        body.theme-light .genre-pill:hover,
+        body.theme-light .history__tag:hover,
+        body.theme-light .radio-label:hover,
+        body.theme-light .btn--secondary:hover {
+            background: #e2e6eb;
+        }
+
+    body.theme-light .genre-pill--active {
+        background: #e50914;
+        color: #ffffff;
+    }
+
+    body.theme-light .movie-card__rating {
+        background: rgba(255, 255, 255, 0.9);
+        color: #000;
+    }

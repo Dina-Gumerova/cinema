@@ -1,67 +1,63 @@
 ﻿GENRES = [
-    {'slug': 'action',    'name': 'Боевик',     'icon': '💥'},
-    {'slug': 'comedy',    'name': 'Комедия',    'icon': '😂'},
-    {'slug': 'drama',     'name': 'Драма',      'icon': '🎭'},
-    {'slug': 'scifi',     'name': 'Фантастика', 'icon': '🚀'},
-    {'slug': 'horror',    'name': 'Ужасы',      'icon': '👻'},
-    {'slug': 'animation', 'name': 'Мультфильм', 'icon': '🐭'},
+    {'slug': 'action',    'name': 'Боевик'},
+    {'slug': 'comedy',    'name': 'Комедия'},
+    {'slug': 'drama',     'name': 'Драма'},
+    {'slug': 'scifi',     'name': 'Фантастика'},
+    {'slug': 'horror',    'name': 'Ужасы'},
+    {'slug': 'animation', 'name': 'Мультфильм'},
 ]
 
 MOVIES = [
     {
-        'id': 1, 'title': 'Форсаж 10', 'genre': 'action',
-        'year': 2023, 'rating': 7.8, 'duration': 141,
-        'description': 'Доминик Торетто и его команда снова в деле. '
-                       'На этот раз им предстоит столкнуться с опасным противником.',
-        'poster': 'img/posters/action1.jpg',
+        'id': 1, 'title': 'Интерстеллар', 'genre': 'scifi',
+        'year': 2014, 'rating': 8.6, 'duration': 169,
+        'description': 'Группа исследователей отправляется сквозь червоточину в поисках нового дома для человечества.',
     },
     {
-        'id': 2, 'title': 'Джон Уик 4', 'genre': 'action',
-        'year': 2023, 'rating': 7.7, 'duration': 169,
-        'description': 'Джон Уик ищет путь к свободе и сражается с Высоким столом.',
-        'poster': 'img/posters/action2.jpg',
+        'id': 2, 'title': 'Темный рыцарь', 'genre': 'action',
+        'year': 2008, 'rating': 9.0, 'duration': 152,
+        'description': 'Бэтмен сталкивается с самым опасным преступником Готэма — Джокером, который сеет хаос.',
     },
     {
-        'id': 3, 'title': 'Барби', 'genre': 'comedy',
-        'year': 2023, 'rating': 6.8, 'duration': 114,
-        'description': 'Барби отправляется в реальный мир и понимает, что жизнь — не только розовый цвет.',
-        'poster': 'img/posters/comedy1.jpg',
+        'id': 3, 'title': '1+1', 'genre': 'comedy',
+        'year': 2011, 'rating': 8.8, 'duration': 112,
+        'description': 'История дружбы между парализованным аристократом и молодым парнем из неблагополучного района.',
     },
     {
-        'id': 4, 'title': 'Оппенгеймер', 'genre': 'drama',
-        'year': 2023, 'rating': 8.4, 'duration': 180,
-        'description': 'История создателя атомной бомбы Роберта Оппенгеймера.',
-        'poster': 'img/posters/drama1.jpg',
+        'id': 4, 'title': 'Зеленая миля', 'genre': 'drama',
+        'year': 1999, 'rating': 9.1, 'duration': 189,
+        'description': 'Тюремный надзиратель сталкивается с заключенным, обладающим сверхъестественным даром исцеления.',
     },
     {
-        'id': 5, 'title': 'Дюна: Часть вторая', 'genre': 'scifi',
-        'year': 2024, 'rating': 8.5, 'duration': 166,
-        'description': 'Пол Атрейдес объединяется с фременами, чтобы отомстить за свою семью.',
-        'poster': 'img/posters/scifi1.jpg',
+        'id': 5, 'title': 'Сияние', 'genre': 'horror',
+        'year': 1980, 'rating': 8.4, 'duration': 146,
+        'description': 'Писатель с женой и сыном становится смотрителем пустующего отеля, где пробуждаются зловещие силы.',
     },
     {
-        'id': 6, 'title': 'Оно', 'genre': 'horror',
-        'year': 2017, 'rating': 7.3, 'duration': 135,
-        'description': 'Клоун Пеннивайз терроризирует городок Дерри, и только дети могут его остановить.',
-        'poster': 'img/posters/horror1.jpg',
+        'id': 6, 'title': 'Шрек', 'genre': 'animation',
+        'year': 2001, 'rating': 8.1, 'duration': 90,
+        'description': 'Огр отправляется в опасное путешествие, чтобы спасти принцессу и вернуть спокойствие в свое болото.',
     },
     {
-        'id': 7, 'title': 'Кот в сапогах 2', 'genre': 'animation',
-        'year': 2022, 'rating': 7.8, 'duration': 102,
-        'description': 'Кот отправляется в опасное Путешествие за Желанием.',
-        'poster': 'img/posters/anim1.jpg',
+        'id': 7, 'title': 'Начало', 'genre': 'scifi',
+        'year': 2010, 'rating': 8.7, 'duration': 148,
+        'description': 'Профессиональный вор, крадущий секреты из снов, получает задание внедрить идею в чужое сознание.',
     },
     {
-        'id': 8, 'title': 'Аватар: Путь воды', 'genre': 'scifi',
-        'year': 2022, 'rating': 7.6, 'duration': 192,
-        'description': 'Семья Салли сражается за свой дом на планете Пандора.',
-        'poster': 'img/posters/scifi2.jpg',
+        'id': 8, 'title': 'Отель Гранд Будапешт', 'genre': 'comedy',
+        'year': 2014, 'rating': 8.1, 'duration': 99,
+        'description': 'Легендарный консьерж и его верный лоббист оказываются втянутыми в похищение бесценного полотна.',
     },
-]
-
-LANGUAGES = [
-    {'code': 'ru', 'name': 'Русский'},
-    {'code': 'en', 'name': 'English'},
+    {
+        'id': 9, 'title': 'Джентльмены', 'genre': 'action',
+        'year': 2019, 'rating': 8.5, 'duration': 113,
+        'description': 'Американский экспат пытается продать свой бизнес в Лондоне, что порождает цепочку шантажа и интриг.',
+    },
+    {
+        'id': 10, 'title': 'Джанго освобожденный', 'genre': 'drama',
+        'year': 2012, 'rating': 8.4, 'duration': 165,
+        'description': 'Бывший раб объединяется с охотником за головами, чтобы спасти свою жену из рук жестокого плантатора.',
+    },
 ]
 
 THEMES = [
