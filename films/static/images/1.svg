@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081631"/><stop offset="1" stop-color="#698ea3"/></linearGradient>
+<radialGradient id="halo"><stop offset=".46" stop-color="#fff"/><stop offset=".6" stop-color="#ffc38b"/><stop offset="1" stop-color="#ff9636" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v300H0z"/>
+<path stroke="#e5fbff" stroke-width="1.7" d="M2 49h1 M102 79h2 M284 135h3 M548 217h1 M296 101h2 M126 11h3 M38 171h1 M32 133h2 M108 121h3 M266 135h1 M506 175h2 M230 17h3 M36 109h1 M522 3h2 M492 147h3 M544 93h1 M80 65h2 M296 63h3 M594 87h1 M376 137h2 M240 213h3 M186 91h1 M214 219h2 M324 149h3 M516 105h1 M192 87h2 M548 95h3 M388 129h1 M310 189h2 M314 51h3 M400 163h1 M568 77h2 M220 17h3 M552 207h1 M368 199h2 M266 217h3 M246 37h1 M308 107h2 M452 203h3 M80 101h1 M388 25h2 M180 199h3 M54 175h1 M10 177h2 M48 205h3 M168 35h1 M370 115h2 M56 221h3 M422 129h1 M272 63h2 M204 23h3 M218 9h1 M314 21h2 M492 59h3 M154 123h1 M496 213h2 M322 105h3 M230 23h1 M220 191h2 M292 161h3 M446 157h1 M84 179h2 M402 3h3 M204 77h1 M88 177h2 M54 79h3 M102 7h1 M232 185h2 M444 165h3 M140 171h1 M516 203h2 M376 37h3 M318 121h1 M342 7h2 M448 143h3 M38 81h1 M308 45h2 M62 35h3"/>
+<g transform="translate(367 121) rotate(-13)">
+<circle r="117" fill="url(#halo)"/><circle r="68" fill="#080f24" stroke="#fdd3a1" stroke-width="4"/>
+<ellipse rx="228" ry="15" fill="none" stroke="#f5a165" stroke-width="5"/>
+<ellipse rx="189" ry="10" fill="#ffe0ab"/><ellipse rx="212" ry="3" fill="#fffdf3"/>
+<path fill="#080f24" d="M-65 4Q0 41 65 4Q0 2-65 4"/>
+</g>
+<path fill="#b5d3db" d="M0 179l78 27 94-23 89 32 78-14 76 8 103-22 82 20v93H0"/>
+<path fill="#607f99" d="M0 203l78 3 94-23-61 47 108-21 100 22 199-44-44 37 126-17v93H0"/>
+<path fill="#eefaff" d="M0 245l190-22 113 21 112-9 94-18 91 15v68H0"/>
+<path fill="#a2c2d5" d="M0 285l267-33-98 31 431-39v56H0z"/>
+<g fill="#20334a" transform="translate(226 207)"><circle cy="3" r="7"/><rect x="-10" y="10" width="19" height="24" rx="4"/><path stroke="#20334a" stroke-width="6" d="M-4 30l-3 17m11-17 3 17m-14-35-6 15m20-15 4 15"/></g>
+</svg>
