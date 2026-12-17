@@ -1,5 +1,3 @@
-from xml.etree import ElementTree
-
 from django.contrib.staticfiles import finders
 from django.test import Client, SimpleTestCase
 from django.urls import reverse
@@ -19,11 +17,12 @@ class CinemaTests(SimpleTestCase):
         self.assertContains(response, "csrfmiddlewaretoken")
         self.assertContains(response, "/static/css/style.css")
         self.assertTrue(finders.find("css/style.css"))
+        self.assertTrue(finders.find("images/play.svg"))
+        self.assertContains(response, '<img ', count=1)
+        self.assertContains(response, '<h1><img src="/static/images/play.svg"')
         for movie in MOVIES:
-            path = f'images/{movie["id"]}.svg'
             self.assertContains(response, movie["title"])
-            self.assertContains(response, "/static/" + path)
-            self.assertTrue(ElementTree.parse(finders.find(path)).getroot().tag.endswith("svg"))
+            self.assertContains(response, movie["description"])
 
     def test_each_genre_and_reset(self):
         for genre in GENRES:
